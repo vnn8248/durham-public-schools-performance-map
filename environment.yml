@@ -1,0 +1,15 @@
+name: gis
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pandas
+  - geopandas
+  - rasterio
+  - matplotlib
+  - requests
+  - jupyterlab
+  - pip
+  - pip:
+      - arcgis==2.4.4
+      - arcgis-mapping==5.1.0
