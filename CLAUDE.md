@@ -44,7 +44,11 @@ This repo is one of five sibling repos inside `~/projects/gis-portfolio/` (the p
 - **NCES CCD school directory 2024-25:** `data/raw/ccd_sch_029_2425/` (downloaded by `02_crosswalk`). Bridge from state code to `NCESSCH`: `ST_SCHID` = `NC-<district>-<school#>`, e.g. `NC-320-304` → `320304`.
 - **NC School Report Card data (2024-25):** in `data/raw/src_datasets_2425_*`. Years are labeled by spring (2025 = 2024-25). Key files: `rcd_location` (names, codes), `rcd_acc_eg` (EVAAS growth since 2018, by subject and student group), `rcd_acc_spg2` (School Performance Grade, achievement). Zip and data dictionary from NC DPI, School Report Card Resources for Researchers: https://www.dpi.nc.gov/data-reports/school-report-cards/school-report-card-resources-researchers
 - **School point locations:** NCES EDGE Public School Locations 2024-25 (CSV/shapefile, or REST service https://nces.ed.gov/opengis/rest/services/K12_School_Locations/EDGE_GEOCODE_PUBLICSCH_2425/MapServer/0). Filter to NC.
-- **Attendance zones (Week 2):** current DPS elementary / middle / high attendance zones (source TBD; DPS or Durham open data). Durham County boundary from NC OneMap for the locator inset and clipping.
+- **Attendance zones (Week 2):** City of Durham GIS, `PublicServices/Education` MapServer: https://webgis2.durhamnc.gov/server/rest/services/PublicServices/Education/MapServer
+  - "School Districts (YYYY-YYYY)" layers = DPS base assignment zones, one polygon per school, with `stateid` (= `nc_code`), `type` (Elementary / Middle / High School Base Assignment Zone; plus countywide "Attendance Zone" polygons for early colleges, DSA etc.), `region`, `calendar`, `choice`. Layer 21 = 2026-27, 18 = 2025-26, 15 = 2024-25; "Current" (1) and "Next" (3) also exist.
+  - Checked 2026-12-02: each level tiles the county (~298 sq mi) with no overlaps; 31 elementary, 8 middle, 5 high base zones. 2025-26 changed middle and high zones (Growing Together); 2026-27 is identical to 2025-26. One empty record (all nulls) to drop.
+  - "School Regions (YYYY-YYYY)" = the 5 Growing Together regions, listing each region's choice/magnet programs (lottery options depend on region). "Educational Facilities" points include `spectype` = Magnet.
+  - Durham County boundary from NC OneMap for the locator inset and clipping.
 
 ## Week 1 task: build the ID crosswalk
 
