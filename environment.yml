@@ -3,7 +3,8 @@ channels:
   - conda-forge
 dependencies:
   - python=3.12
-  - pandas
+  - pandas=3.0  # arcgis 2.4.4's .sdf breaks on pandas 3.1
+  - openpyxl    # read .xlsx (Report Card files)
   - geopandas
   - rasterio
   - matplotlib
