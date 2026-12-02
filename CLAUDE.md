@@ -48,7 +48,7 @@ This repo is one of five sibling repos inside `~/projects/gis-portfolio/` (the p
   - "School Districts (YYYY-YYYY)" layers = DPS base assignment zones, one polygon per school, with `stateid` (= `nc_code`), `type` (Elementary / Middle / High School Base Assignment Zone; plus countywide "Attendance Zone" polygons for early colleges, DSA etc.), `region`, `calendar`, `choice`. Layer 21 = 2026-27, 18 = 2025-26, 15 = 2024-25; "Current" (1) and "Next" (3) also exist.
   - Checked 2026-12-02: each level tiles the county (~298 sq mi) with no overlaps; 31 elementary, 8 middle, 5 high base zones. 2025-26 changed middle and high zones (Growing Together); 2026-27 is identical to 2025-26. One empty record (all nulls) to drop.
   - "School Regions (YYYY-YYYY)" = the 5 Growing Together regions, listing each region's choice/magnet programs (lottery options depend on region). "Educational Facilities" points include `spectype` = Magnet.
-  - Durham County boundary from NC OneMap for the locator inset and clipping.
+  - Durham County boundary: Census TIGERweb `State_County/MapServer/1`, GEOID 37063, saved to `data/raw/durham_county_tiger.gpkg` by `03_zones`. Zones match it except thin border slivers (~0.1 sq mi total, ~30 ft wide) from separately digitized lines; accepted, note under limits.
 
 ## Week 1 task: build the ID crosswalk
 
