@@ -68,7 +68,7 @@ The client's child is about 1 year old (kindergarten around fall 2031), so this 
 2. Load schools (`schools_joined.csv`) and zones; project everything to NAD83 / NC State Plane (EPSG:2264, US feet).
 3. Join school scores to their zones (zone → assigned school by code or name; check that each zone's school point falls inside it or explain why not).
 4. Overlay (Intersect / Union) the three levels, so each resulting polygon is one feeder chain (elementary + middle + high), with all three schools' measures.
-5. Define "good" transparently: growth status and index (with 3-year consistency), proficiency / School Performance Grade, and a few context fields (e.g. chronic absenteeism, teacher turnover). Show the parts side by side; any combined score is a documented, adjustable choice, not a verdict.
+5. Define "good" transparently: growth status and index (with 3-year consistency), proficiency / School Performance Grade, and a few context fields (e.g. chronic absenteeism, teacher turnover). Show the parts side by side; any combined score is a documented, adjustable choice, not a verdict. Context fields are built in `04_context` (`school_context.csv`, also added to `durham_zones.gpkg`; run `03_zones` before `04_context`). Teacher turnover/experience data stop at 2018, so they're excluded.
 6. Charters and magnets: separate point layer, labeled "lottery, not by address".
 7. Print layout: Durham County map of feeder chains, a school-points inset or panel, legend that explains growth vs. proficiency, and a small NC locator inset.
 
